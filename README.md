@@ -1,3 +1,3 @@
 # ingalessiocosta-redesign
 Redesign sito web Ing. Alessio Costa
-Claude was used given the website link and source code to him and redesigned it following and input.
+Grafic redesign of the website: https://www.ingalessiocosta.it using HTML, CSS, JavaScript with the support of AI (Claude)
