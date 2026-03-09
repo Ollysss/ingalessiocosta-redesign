@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ing. Alessio Costa — Consulenza & Progettazione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:   #0f1923;
+    --slate:  #1e2d3d;
+    --steel:  #2d4a5e;
+    --gold:   #b8975a;
+    --gold-lt:#d4b07a;
+    --off:    #f7f5f1;
+    --white:  #ffffff;
+    --text:   #2a3545;
+    --muted:  #7a8a96;
+    --border: #ddd8cf;
+
+    --serif: 'Cormorant Garamond', serif;
+    --sans:  'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    height: 72px;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--steel) !important; color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 64px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fade-up 0.8s forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fade-up 0.8s forwards 0.4s;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold-lt);
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 400px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fade-up 0.8s forwards 0.6s;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fade-up 0.8s forwards 0.8s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-lt); }
+
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5) saturate(0.8);
+  }
+
+  /* Thin gold vertical line */
+  .hero-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold) 40%, var(--gold) 60%, transparent);
+    opacity: 0.35;
+    transform: translateX(-50%);
+  }
+
+  /* ─── SECTION SHARED ─── */
+  .section {
+    padding: 100px 32px;
+  }
+
+  .container {
+    max-width: 1120px; margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ─── PILLARS ─── */
+  .pillars { background: var(--off); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .pillar {
+    background: var(--white);
+    padding: 44px 36px;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .pillar:hover { background: #fdfcfa; }
+  .pillar:hover::before { transform: scaleX(1); }
+
+  .pillar-number {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+
+  .pillar:hover .pillar-number { color: var(--gold-lt); }
+
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+
+  .pillar-text {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .pillar-list {
+    list-style: none;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pillar-list li {
+    font-size: 0.8rem;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    font-weight: 400;
+  }
+
+  .pillar-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  /* ─── SERVICES STRIP ─── */
+  .services-strip {
+    background: var(--navy);
+    padding: 80px 32px;
+  }
+
+  .services-strip .section-title { color: var(--white); }
+  .services-strip .section-intro { color: rgba(255,255,255,0.5); }
+
+  .services-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 56px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .service-item {
+    background: transparent;
+    padding: 36px 28px;
+    transition: background 0.25s;
+  }
+
+  .service-item:hover { background: rgba(255,255,255,0.05); }
+
+  .service-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(184,151,90,0.4);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+  }
+
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── ABOUT STRIP ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .about-text p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--off);
+    padding: 36px 28px;
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--off);
+    padding: 80px 32px;
+    text-align: center;
+  }
+
+  .cta-section .section-title { margin: 0 auto 16px; max-width: 560px; }
+  .cta-section .section-intro { margin: 0 auto 40px; }
+
+  .cta-contact {
+    display: inline-flex; align-items: center; gap: 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 40px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .contact-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+
+  .contact-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .contact-value {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .contact-value:hover { color: var(--gold); }
+
+  .cta-divider {
+    width: 1px; height: 40px;
+    background: var(--border);
+    align-self: center;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 48px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .footer-brand span {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+  }
+
+  .footer-info {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    font-weight: 300;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 280px; }
+    .hero-left { padding: 120px 32px 60px; }
+    .hero-line { display: none; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .services-row { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-info { text-align: left; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services-row { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .section { padding: 72px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      Ing. Alessio Costa
+      <span>Consulenza · Progettazione · Sicurezza</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#a-chi">A chi ci rivolgiamo</a></li>
+      <li><a href="#contatti" class="nav-cta">Contattaci</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-left">
+    <p class="hero-eyebrow">Studio di ingegneria · Genova</p>
+    <h1 class="hero-title">
+      Progettazione.<br>
+      Sicurezza.<br>
+      <em>Risparmio energetico.</em>
+    </h1>
+    <p class="hero-subtitle">Consulenza tecnica indipendente per privati, installatori e imprese edili. Soluzioni concrete, misurate e orientate al risultato.</p>
+    <div class="hero-actions">
+      <a href="#a-chi" class="btn-primary">Scopri i servizi</a>
+      <a href="#contatti" class="btn-ghost">Contattaci</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://www.ingalessiocosta.it/wp-content/uploads/2021/02/DJI_0092b.jpg" alt="Cantiere" loading="lazy"/>
+  </div>
+</section>
+
+<!-- PILLARS / A CHI CI RIVOLGIAMO -->
+<section class="section pillars" id="a-chi">
+  <div class="container">
+    <p class="section-label reveal">A chi ci rivolgiamo</p>
+    <h2 class="section-title reveal">Tre interlocutori,<br>un approccio unico</h2>
+    <p class="section-intro reveal">Supporto tecnico specializzato per chi vuole prendere decisioni informate, evitare sprechi e valorizzare ogni intervento.</p>
+
+    <div class="pillars-grid">
+
+      <div class="pillar reveal">
+        <div class="pillar-number">01</div>
+        <h3 class="pillar-title">Clienti finali</h3>
+        <p class="pillar-text">Privati che devono ristrutturare appartamenti, villette o condomini. Offriamo progettazione imparziale, valutazione dell'investimento e direzione lavori.</p>
+        <ul class="pillar-list">
+          <li>Progettazione e capitolati con due livelli di prezzo</li>
+          <li>Valutazione economica di ogni intervento</li>
+          <li>Certificazione energetica APE</li>
+          <li>Direzione lavori e controllo contabilità</li>
+          <li>Coordinamento sicurezza (D.Lgs. 81/08)</li>
+        </ul>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pillar-number">02</div>
+        <h3 class="pillar-title">Installatori<br>idraulici ed elettrici</h3>
+        <p class="pillar-text">Supporto alla progettazione per la scelta di caldaie, impianti elettrici e soluzioni a risparmio energetico, con valutazione tecnico-economica inclusa.</p>
+        <ul class="pillar-list">
+          <li>Progettazione impianti e pratiche edilizie</li>
+          <li>Supporto alla scelta del fornitore</li>
+          <li>Certificazione energetica</li>
+          <li>Coordinamento sicurezza in fase esecutiva</li>
+        </ul>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pillar-number">03</div>
+        <h3 class="pillar-title">Imprese edili</h3>
+        <p class="pillar-text">Consulenza tecnica per inserire il risparmio energetico in ogni commessa: dalla trasmittanza delle pareti alla certificazione finale dell'edificio.</p>
+        <ul class="pillar-list">
+          <li>Calcolo trasmittanza pareti e coperture</li>
+          <li>Progettazione cappotti e isolamenti</li>
+          <li>Certificazione energetica edifici</li>
+          <li>Calcoli strutturali per lavori medio-grandi</li>
+          <li>Coordinamento sicurezza</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<section class="services-strip" id="servizi">
+  <div class="container">
+    <p class="section-label reveal" style="color:var(--gold)">I nostri servizi</p>
+    <h2 class="section-title reveal">Cosa facciamo</h2>
+    <p class="section-intro reveal">Dal primo sopralluogo alla consegna finale: una consulenza tecnica completa e indipendente.</p>
+
+    <div class="services-row">
+      <div class="service-item reveal">
+        <div class="service-icon">🏗️</div>
+        <div class="service-name">Progettazione</div>
+        <div class="service-desc">Progetti esecutivi, capitolati tecnici e pratiche edilizie per ogni tipologia di intervento.</div>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Risparmio energetico</div>
+        <div class="service-desc">Isolamenti, cappotti, coperture e sistemi impiantistici che si ripagano nel tempo.</div>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon">📋</div>
+        <div class="service-name">Certificazione APE</div>
+        <div class="service-desc">Attestati di prestazione energetica per compravendita, locazione e incentivi fiscali.</div>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon">🦺</div>
+        <div class="service-name">Sicurezza cantieri</div>
+        <div class="service-desc">Coordinamento sicurezza in progettazione ed esecuzione — ai sensi del D.Lgs. 81/08.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label reveal">Lo studio</p>
+        <h2 class="section-title reveal">Ing. Alessio Costa</h2>
+        <p class="reveal">Ingegnere con studio a Genova, offre consulenza tecnica indipendente a privati, installatori e imprese. L'approccio è sempre orientato al risultato concreto: ogni proposta include la valutazione economica dell'intervento.</p>
+        <p class="reveal">Abilitato come Coordinatore per la Sicurezza in fase di progettazione e di esecuzione, è la figura di riferimento per tutti i cantieri che coinvolgono più imprese.</p>
+        <p class="reveal" style="margin-top:28px">
+          <a href="#contatti" class="btn-primary" style="display:inline-block">Richiedi una consulenza</a>
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">anni di esperienza</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">40%</div>
+          <div class="stat-label">risparmio energetico medio</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">tipologie di clienti</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">D.Lgs.<br>81/08</div>
+          <div class="stat-label" style="margin-top:2px">coordinatore sicurezza</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contatti">
+  <div class="container">
+    <p class="section-label">Contatti</p>
+    <h2 class="section-title">Parliamo del vostro progetto</h2>
+    <p class="section-intro">Una consulenza preliminare per valutare insieme la fattibilità e le opportunità del vostro intervento.</p>
+    <div class="cta-contact reveal">
+      <div class="contact-item">
+        <span class="contact-label">Studio</span>
+        <span class="contact-value">Piazza G. Alessi 2/16 · Genova</span>
+      </div>
+      <div class="cta-divider"></div>
+      <div class="contact-item">
+        <span class="contact-label">Partita IVA</span>
+        <span class="contact-value">01905800999</span>
+      </div>
+      <div class="cta-divider"></div>
+      <div class="contact-item">
+        <span class="contact-label">Sito</span>
+        <a class="contact-value" href="https://www.ingalessiocosta.it/contatti/" target="_blank">ingalessiocosta.it/contatti</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      Ing. Alessio Costa
+      <span>Consulenza &amp; Progettazione · Genova</span>
+    </div>
+    <div class="footer-info">
+      © 2026 Alessio Costa · P.I. 01905800999<br>
+      Piazza G. Alessi 2/16 · 16128 Genova
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // stagger siblings
+        const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
